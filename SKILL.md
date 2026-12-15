@@ -19,6 +19,9 @@ calling no external video service at all.
   "channel": "Your Channel",
   "duration": 24,
   "audio": "narration.mp3",
+  "character": true,
+  "captions": true,
+  "music": true,
   "scenes": [
     {"text": "Hook 0-2s: the anomaly", "sub": "the how-come question"},
     {"text": "The core mechanism", "sub": "short explanation"},
@@ -53,6 +56,7 @@ python render.py brief.json out/video.mp4
 
 ## Honest limits
 
-This is a text + procedural motion renderer, not an AI video
-generator. Its strength: always works, free, fast, never blocked.
-For full animated characters, combine it with a local cartoon skill.
+This is a procedural animation renderer, not an AI video
+generator: it does not unblock Meta/Veo/Kling region restrictions,
+it routes around them by rendering locally, with a living
+character, captions, generated music, and voice-synced mouth.
