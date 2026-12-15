@@ -36,7 +36,7 @@ Requires ffmpeg and the DejaVu font.
 
 ```json
 {
-  "channel": "Kok Bisa?",
+  "channel": "Your Channel",
   "duration": 24,
   "audio": "narration.mp3",
   "scenes": [
@@ -84,3 +84,9 @@ characters, combine it with other local cartoon skills.
 ## License
 
 MIT, free to use and modify.
+
+---
+
+Built by [Kok Bisa?](https://www.youtube.com/@KokBisaOfficiallIDN) ·
+[Facebook](https://www.facebook.com/KokBisaOfficialIDN) ·
+[TikTok](https://www.tiktok.com/@kokbisaofficiallidn)

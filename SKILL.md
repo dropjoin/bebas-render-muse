@@ -16,7 +16,7 @@ calling no external video service at all.
 
 ```json
 {
-  "channel": "Kok Bisa?",
+  "channel": "Your Channel",
   "duration": 24,
   "audio": "narration.mp3",
   "scenes": [
