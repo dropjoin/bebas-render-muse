@@ -1,75 +1,86 @@
 ![BebasRender Muse](banner.png)
 
-# BebasRender Muse — Video AI Tanpa Blokir Region
+# BebasRender Muse — AI Video Without Region Blocks
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](render.py)
-[![Format: 1080x1920](https://img.shields.io/badge/Video-1080x1920%20vertikal-green.svg)](examples/brief.json)
+[![Format: 1080x1920](https://img.shields.io/badge/Video-1080x1920%20vertical-green.svg)](examples/brief.json)
 
-Skill buat AI agent bikin video vertikal langsung di mesin sendiri,
-tanpa layanan video AI eksternal. **Tidak kena blokir region, tidak
-kena blokir IP datacenter, gratis, selalu jalan.**
+An agent skill for making vertical videos right on your own machine,
+with no external AI video service. **No region blocks, no datacenter
+IP blocks, free, always works.**
 
-Tool video AI sering menolak agent karena IP-nya IP server atau
-regionnya belum dibuka. Di sini videonya dirender pakai kode
-(Python + Pillow + ffmpeg), jadi jalan di mana saja: laptop, VM agent,
-atau GitHub Actions.
+AI video tools often reject agents because the IP is a server IP or
+the region is not supported yet. Here the video is rendered with code
+(Python + Pillow + ffmpeg), so it runs anywhere: your laptop, an agent
+VM, or GitHub Actions.
 
-## Fitur
+## Features
 
-- Vertikal **1080x1920**, 30fps, H.264, siap Shorts / Reels / TikTok
-- Scene per scene: teks besar + subteks, fade dan gerak halus
-- Narasi opsional: gabung file mp3 lokal (mis. hasil TTS) otomatis
-- Progress bar dan nama channel bawaan
-- Satu file `render.py`, tanpa dependensi berat
+- Vertical **1080x1920**, 30fps, H.264, ready for Shorts / Reels / TikTok
+- Scene by scene: big text + subtext, smooth fades and motion
+- Optional narration: merge a local mp3 (e.g. TTS output) automatically
+- Built-in progress bar and channel name
+- One `render.py` file, no heavy dependencies
 
-## Cepat mulai
+## Quick start
 
 ```bash
 pip install pillow
 python render.py examples/brief.json out/video.mp4
 ```
 
-Butuh ffmpeg dan font DejaVu.
+Requires ffmpeg and the DejaVu font.
 
-## Format brief
+## Brief format
 
 ```json
 {
   "channel": "Kok Bisa?",
   "duration": 24,
-  "audio": "narasi.mp3",
+  "audio": "narration.mp3",
   "scenes": [
-    {"text": "Kenapa nasi di magic com cepat basi?", "sub": "Padahal baru masak pagi ini"},
-    {"text": "Bakteri Bacillus cereus tahan panas", "sub": "Sporanya tidak mati saat dimasak"},
-    {"text": "Mode hangat itu zona nyaman bakteri", "sub": "Suhu 40-60 derajat, bakteri berkembang cepat"}
+    {"text": "Why does rice in a rice cooker spoil so fast?", "sub": "It was cooked this morning"},
+    {"text": "Bacillus cereus bacteria survive the heat", "sub": "Its spores do not die while cooking"},
+    {"text": "Warm mode is a bacteria comfort zone", "sub": "40-60 degrees, bacteria multiply fast"}
   ]
 }
 ```
 
-`audio` opsional. Contoh lengkap ada di `examples/brief.json`.
+`audio` is optional. A full example lives in `examples/brief.json`.
 
-## Sebagai skill agent
+## Sample videos
 
-Salin folder ini ke folder skills agent kamu, lalu minta:
+Three rendered samples live in `examples/`, each 12 seconds,
+1080x1920 vertical:
 
-> Buat video vertikal 24 detik tentang kenapa es batu nempel di
-> lidah, pakai skill bebas-render-muse.
+- `sample-rice-spoilage.mp4` — why rice cooker rice spoils fast
+- `sample-ice-tongue.mp4` — why ice sticks to your tongue
+- `sample-wrinkly-fingers.mp4` — why fingers wrinkle in water
 
-Aturan lengkap buat agent ada di `SKILL.md`.
+Click a file on GitHub to watch it right away.
+
+## As an agent skill
+
+Copy this folder into your agent's skills folder, then ask:
+
+> Make a 24-second vertical video about why ice sticks to your
+> tongue, using the bebas-render-muse skill.
+
+Full agent rules are in `SKILL.md`.
 
 ## GitHub Actions
 
-Workflow di `.github/workflows/render.yml`: jalankan manual dari tab
-Actions, hasil `video.mp4` tersedia sebagai artifact. Render jalan di
-mesin GitHub, jadi tetap bebas blokir region.
+The workflow in `.github/workflows/render.yml` runs manually from the
+Actions tab, and `video.mp4` comes back as an artifact. Rendering
+happens on GitHub machines, so it stays region-free.
 
-## Batasan jujur
+## Honest limits
 
-Ini renderer teks + gerak prosedural, bukan generator video AI.
-Kekuatannya: selalu jalan, gratis, cepat. Buat karakter animasi
-penuh, gabungkan dengan skill kartun lokal lain.
+This is a text + procedural motion renderer, not an AI video
+generator. Its strength: always works, free, fast. For full animated
+characters, combine it with other local cartoon skills.
 
-## Lisensi
+## License
 
-MIT, bebas dipakai dan dimodifikasi.
+MIT, free to use and modify.

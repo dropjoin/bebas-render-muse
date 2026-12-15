@@ -1,28 +1,28 @@
 ---
 name: bebas-render-muse
-description: Bikin video vertikal 1080x1920 langsung di mesin agent (lokal / VM / GitHub Actions) tanpa layanan video AI eksternal, jadi tidak kena blokir region atau IP datacenter. Pakai saat tool video AI menolak karena region, atau saat butuh video explainer cepat dari naskah.
+description: Make vertical 1080x1920 videos right on the agent machine (local / VM / GitHub Actions) with no external AI video service, so there are no region or datacenter IP blocks. Use when an AI video tool refuses because of region, or when you need a fast explainer video from a script.
 ---
 
-# BebasRender Muse — Video AI Tanpa Blokir Region
+# BebasRender Muse — AI Video Without Region Blocks
 
-Layanan video AI sering menolak agent karena IP datacenter atau region
-yang belum dibuka. Skill ini menghindari masalah itu sepenuhnya: video
-dirender dengan kode di mesin sendiri (Python + Pillow + ffmpeg), tanpa
-memanggil layanan video eksternal apa pun.
+AI video services often reject agents because of datacenter IPs or
+unsupported regions. This skill avoids the problem entirely: the video
+is rendered with code on your own machine (Python + Pillow + ffmpeg),
+calling no external video service at all.
 
-## Cara pakai
+## How to use
 
-1. Tulis `brief.json`:
+1. Write `brief.json`:
 
 ```json
 {
   "channel": "Kok Bisa?",
   "duration": 24,
-  "audio": "narasi.mp3",
+  "audio": "narration.mp3",
   "scenes": [
-    {"text": "Hook 0-2 detik: anomaly", "sub": "pertanyaan kok bisa"},
-    {"text": "Mekanisme inti", "sub": "penjelasan singkat"},
-    {"text": "Payoff visual", "sub": "kesimpulan + ajakan komentar"}
+    {"text": "Hook 0-2s: the anomaly", "sub": "the how-come question"},
+    {"text": "The core mechanism", "sub": "short explanation"},
+    {"text": "Visual payoff", "sub": "conclusion + comment prompt"}
   ]
 }
 ```
@@ -30,29 +30,29 @@ memanggil layanan video eksternal apa pun.
 2. Render:
 
 ```bash
-pip install pillow   # sekali saja, butuh ffmpeg + font DejaVu
+pip install pillow   # once; needs ffmpeg + DejaVu font
 python render.py brief.json out/video.mp4
 ```
 
-3. Verifikasi hasil sebelum kirim: `ffprobe` durasi dan ukuran,
-   cek frame tengah dengan ffmpeg thumbnail.
+3. Verify before sending: check duration and size with `ffprobe`,
+   and inspect a middle frame.
 
-## Aturan
+## Rules
 
-- Vertikal 1080x1920, 30fps, H.264 yuv420p, CRF 19.
-- Teks besar terbaca di HP, aman dari UI Shorts/Reels/TikTok:
-  jangan taruh teks penting di 250px terbawah.
-- Hook: detik 0-2 anomaly, 2-5 pertanyaan, lalu satu mekanisme inti.
-- Narasi opsional: file mp3 lokal (mis. hasil TTS API), digabung
-  otomatis, video mengikuti durasi brief.
-- Jangan panggil layanan video AI yang memblokir region dari skill
-  ini. Kalau butuh gaya visual lebih kaya, pakai skill motion lokal
-  lain (bang-motion, cartoon-3d-short) yang sama-sama render lokal.
-- Di GitHub Actions: workflow contoh ada di repo, hasil mp4 jadi
-  artifact.
+- Vertical 1080x1920, 30fps, H.264 yuv420p, CRF 19.
+- Big text readable on a phone, clear of Shorts/Reels/TikTok UI:
+  keep important text out of the bottom 250px.
+- Hook: 0-2s anomaly, 2-5s question, then one core mechanism.
+- Optional narration: a local mp3 file (e.g. from a TTS API), merged
+  automatically; video length follows the brief duration.
+- Never call a region-blocked AI video service from this skill. For
+  richer visuals, use other local motion skills that also render
+  locally.
+- On GitHub Actions: a sample workflow is in the repo, the mp4 comes
+  back as an artifact.
 
-## Batasan jujur
+## Honest limits
 
-Ini renderer teks + gerak prosedural, bukan generator video AI.
-Kekuatannya: selalu jalan, gratis, cepat, tidak diblokir.
-Untuk karakter animasi penuh, gabungkan dengan skill kartun lokal.
+This is a text + procedural motion renderer, not an AI video
+generator. Its strength: always works, free, fast, never blocked.
+For full animated characters, combine it with a local cartoon skill.
