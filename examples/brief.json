@@ -1,0 +1,10 @@
+{
+  "channel": "Kok Bisa?",
+  "duration": 24,
+  "scenes": [
+    {"text": "Kenapa nasi di magic com cepat basi?", "sub": "Padahal baru masak pagi ini"},
+    {"text": "Bakteri Bacillus cereus tahan panas", "sub": "Sporanya tidak mati saat nasi dimasak"},
+    {"text": "Mode hangat itu zona nyaman bakteri", "sub": "Suhu 40-60 derajat, bakteri berkembang cepat"},
+    {"text": "Solusinya: jangan simpan lebih dari 12 jam", "sub": "Atau pindahkan ke kulkas setelah dingin"}
+  ]
+}
