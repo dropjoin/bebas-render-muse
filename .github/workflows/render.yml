@@ -1,0 +1,27 @@
+name: Render Video
+on:
+  workflow_dispatch:
+    inputs:
+      brief:
+        description: "File brief JSON di repo"
+        default: "examples/brief.json"
+  push:
+    paths: ["brief.json"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg + Pillow
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install pillow
+      - name: Render
+        run: python render.py "${{ inputs.brief || 'examples/brief.json' }}" out/video.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: out/video.mp4
